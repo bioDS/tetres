@@ -440,7 +440,7 @@ Pair best_sos_neighbour(Tree_List *input_trees, Tree_List *tree_set, int n_cores
 // long (*dm)[n][n]
 void pairwise_distance(Tree_List *input_trees, long n, long dm[][n])
 {
-    #pragma omp parallel
+    #pragma omp parallel for
         for(int i=0; i < n-1; i++)
         {
             for (int j=i; j < n; j++)
@@ -453,7 +453,7 @@ void pairwise_distance(Tree_List *input_trees, long n, long dm[][n])
 
 void pairwise_distance_two_sets(Tree_List *tree_set_one, Tree_List *tree_set_two, long n1, long n2, long dm[n1][n2])
 {
-    #pragma omp parallel
+    #pragma omp parallel for collapse(2)
         for(int i=0; i < n1; i++)
         {
             for (int j=0; j < n2; j++)
