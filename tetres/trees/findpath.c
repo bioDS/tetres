@@ -383,14 +383,16 @@ long sum_of_squares(Tree *tree, Tree_List *tree_list, int n_cores)
     // long distances[tree_list->num_trees];
     //long *distances = calloc(tree_list->num_trees, sizeof(long));
     int i;
-    long cur_d;
     long sos = 0;
     #pragma omp parallel for num_threads(n_cores) reduction(+:sos)
         // for(){
         for (i = 0; i < tree_list->num_trees; i++)
         {
             //distances[i] = findpath_distance(tree, &tree_list->trees[i]);
-            cur_d = findpath_distance(tree, &tree_list->trees[i]);
+            // cur_d is declared inside the loop body so that each iteration has its
+            // own private copy; declared outside it would be shared across threads
+            // and subject to data races between its assignment and its use.
+            long cur_d = findpath_distance(tree, &tree_list->trees[i]);
             sos += (long) pow(cur_d, 2L);
         }
         // sos_arr[t] = sos;
